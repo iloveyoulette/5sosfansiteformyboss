@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5SOS Fan Site 🎸</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+        body {
+            background: #000 url('images.jpg') center/cover no-repeat fixed;
+            min-height: 100vh;
+            color: white;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.85);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid #ffd700;
+        }
+
+        h1 {
+            color: #ffd700;
+            text-align: center;
+            font-size: 1.7em;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #00ffff;
+            margin: 12px 0 8px 0;
+            font-size: 1.2em;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #333;
+        }
+
+        .member {
+            background: #1a1a1a;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 6px;
+            border-left: 3px solid #ffd700;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .member:hover {
+            background: rgba(255,215,0,0.2);
+            padding-left: 15px;
+        }
+
+        .member-view {
+            display: none;
+            text-align: center;
+            padding: 10px 0;
+        }
+        /* ✅ SIGURADONG MALAKI ANG LITRATO */
+        .member-pic {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            min-height: 350px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 3px solid #ffd700;
+            margin: 15px auto;
+            display: block;
+        }
+        .back-btn {
+            background: #ff3333;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+            font-size: 1em;
+        }
+        .back-btn:hover { background: #cc0000; }
+
+        .song-item {
+            padding: 8px 10px;
+            margin: 4px 0;
+            background: #222;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95em;
+        }
+        .song-item:hover { background: rgba(0,255,0,0.2); }
+        .song-item.active {
+            background: #009900;
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .now-playing {
+            text-align: center;
+            color: #00ffff;
+            font-weight: bold;
+            padding: 8px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 6px;
+            font-size: 0.95em;
+        }
+        audio { width: 100%; margin: 8px 0; border-radius: 6px; }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+        .btn-prev { background: #ff3333; color: white; }
+        .btn-play { background: #00aa00; color: white; }
+        .btn-next { background: #0066ff; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎸 5 SECONDS OF SUMMER</h1>
+
+    <div id="home-view">
+        <h2>Band Members</h2>
+        <div class="member" onclick="ipakitaMember(0)">Luke Hemmings – Lead Vocals & Rhythm Guitar</div>
+        <div class="member" onclick="ipakitaMember(1)">Michael Clifford – Lead Guitar & Vocals</div>
+        <div class="member" onclick="ipakitaMember(2)">Calum Hood – Bass Guitar & Vocals</div>
+        <div class="member" onclick="ipakitaMember(3)">Ashton Irwin – Drums & Vocals</div>
+    </div>
+
+    <div id="member-view" class="member-view">
+        <h2 id="member-name"></h2>
+        <img id="member-pic" class="member-pic" alt="Member Photo">
+        <button class="back-btn" onclick="bumalik()">⬅️ Back to Members</button>
+    </div>
+
+    <h2>Top 5 (Song List)</h2>
+    <div class="song-item" onclick="pili(0)">1. Amnesia</div>
+    <div class="song-item" onclick="pili(1)">2. Beside You</div>
+    <div class="song-item" onclick="pili(2)">3. Emotions</div>
+    <div class="song-item" onclick="pili(3)">4. Lie To Me</div>
+    <div class="song-item" onclick="pili(4)">5. Ghost Of You</div>
+
+    <div class="now-playing" id="kanta">Amnesia</div>
+    <audio id="tugtog" controls>
+        <source src="amnesia.mp3" type="audio/mpeg">
+    
+    <div class="buttons">
+        <button class="btn btn-prev" onclick="nauna()">Previous</button>
+        <button class="btn btn-play" id="playBtn" onclick="tugtog()">Play</button>
+        <button class="btn btn-next" onclick="susunod()">Next</button>
+    </div>
+</div>
+
+<script>
+const members = [
+    { pangalan: "Luke Hemmings", litrato: "luke.jpg" },
+    { pangalan: "Michael Clifford", litrato: "michael.jpg" },
+    { pangalan: "Calum Hood", litrato: "calum.jpg" },
+    { pangalan: "Ashton Irwin", litrato: "ashton.jpg" }
+];
+
+const kantaFiles = ["amnesia.mp3", "besideyou.mp3", "emotions.mp3", "lietome.mp3", "ghostofyou.mp3"];
+const kantaPangalan = ["Amnesia", "Beside You", "Emotions", "Lie To Me", "ghostofyou.mp3"];
+
+const homeView = document.getElementById('home-view');
+const memberView = document.getElementById('member-view');
+const memberName = document.getElementById('member-name');
+const memberPic = document.getElementById('member-pic');
+let ngayon = 0;
+const audio = document.getElementById('tugtog');
+const txt = document.getElementById('kanta');
+const playBtn = document.getElementById('playBtn');
+const listahan = document.querySelectorAll('.song-item');
+
+function ipakitaMember(num){
+    homeView.style.display = 'none';
+    memberView.style.display = 'block';
+    memberName.innerText = members[num].pangalan;
+    memberPic.src = members[num].litrato;
+}
+
+function bumalik(){
+    memberView.style.display = 'none';
+    homeView.style.display = 'block';
+}
+
+function pili(num){ ngayon = num; palit(); }
+function palit(){
+    audio.src = kantaFiles[ngayon];
+    txt.innerText = kantaPangalan[ngayon];
+    audio.play();
+    playBtn.innerText = "Pause";
+    listahan.forEach((item, i) => { item.classList.toggle('active', i === ngayon); });
+}
+function nauna(){ ngayon = (ngayon - 1 + 5) % 5; palit(); }
+function susunod(){ ngayon = (ngayon + 1) % 5; palit(); }
+function tugtog(){
+    if(audio.paused){ audio.play(); playBtn.innerText = "Pause"; }
+    else { audio.pause(); playBtn.innerText = "Play"; }
+}
+listahan[0].classList.add('active');
+</script>
+
+</body>
+</html>
